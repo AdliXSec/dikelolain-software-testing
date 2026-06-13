@@ -1,0 +1,76 @@
+White- Box 
+testing
+White- Box 
+Testing
+-Bisa disebut sebagai 
+pengujian  terstruktur
+-Teknik pengujian  yang 
+menggunakan  struktur 
+kontrol dari prosedur  yang 
+terdapat dalam 
+perancangan  (pseudocode ) 
+untuk membuat  test case
+
+White- Box 
+Testing
+Prinsip dalam White-box testing
+-Memastikan  bahwa semua 
+algorithm path telah diuji minimal 
+sekali
+-Menguji seluruh logika pada source
+code
+-Mengeksekusi  loop dan condition 
+dalam batasan yang ditentukan
+-Memvalidasi  struktur data internal
+
+White- Box 
+Testing
+Teknik - teknik dalam White-box testing
+-Basis path Testing
+-Control Structure  Testing
+-Unit Testing
+-Integration  Testing
+
+White- Box 
+Testing
+Diketahui source code php untuk menentukan apakah 
+inputan dari user termasuk angka positif, 
+angka negatif, atau angka nol
+Bagaimana menentukan  basis – path testing nya?
+Ingat, dalam basis path testing kita akan mencari 
+cyclometic complexity V(G), yang mana V(G) adalah 
+jumlah yang merepresentasikan  test case
+Dalam basis path ada 2 komponen ada node (n), dan 
+ada edge sebagai jalur yang menghubungkan  node
+
+TUGAS WHITE-BOX
+Grand Prix Jepang, lap ke-42. Engineer pit wall 
+Ferrari berteriak di radio — ban Lewis 
+Hamilton mulai menunjukkan tanda-tanda 
+kritis. Sistem telemetri Ferrari secara real-time 
+membaca tingkat keausan keempat ban mobil 
+(dalam persentase 0–100) dan memutuskan 
+apakah mobil harus tetap di lintasan atau 
+segera masuk pit.
+Semakin tinggi angka ausnya, semakin 
+berbahaya. Ban dengan aus di atas 80% bisa 
+meledak kapan saja di kecepatan 300+ 
+km/jam.
+
+TUGAS WHITE-BOX
+Sebagai Software Tester tim Ferrari, kamu 
+mendapat tugas kritis, yaitu memastikan semua 
+jalur logika fungsi cekSemuaBan() sudah diuji 
+dengan benar sebelum sistem ini digunakan di 
+race berikutnya. Satu jalur yang terlewat bisa 
+berarti nyawa seorang pembalap.
+Hitung berapa test case yang harus 
+diimplementasikan dengan mendefinisikan 
+- Flow graph
+- Edge dan nodes 
+- Hitung Cyclometic Complexity
+- Algorithm Path 
+
+TUGAS WHITE-BOX
+Submit ke dalam bentuk .pdf 
+Deadline: 1 pekan 

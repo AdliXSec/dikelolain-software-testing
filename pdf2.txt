@@ -1,0 +1,167 @@
+Pengujian dan Implementasi Sistem  |  BBK2MAB2
+Telkom University Surabaya
+Short Brief Tugas Besar
+Halaman 1
+Short Brief
+Tugas Besar
+Pengujian dan Implementasi Sistem — BBK2MAB2
+ Deadline
+ Platform
+ Format Laporan
+ 
+12 Juni 2026
+ LMS
+ PDF
+ 
+A. Ketentuan Umum
+Sistem yang Diuji
+Menggunakan existing project dari mata kuliah PAW — tidak membuat project baru.
+Berbasis web atau mobile dengan tech stack PHP.
+Disarankan berbasis web agar kompatibel dengan Selenium.
+Kelompok
+Jumlah anggota: maksimal 4–5 orang.
+Boleh cross kelas dengan syarat satu project PAW yang sama.
+B. Komponen Luaran
+N
+o
+Komponen
+ Keterangan
+ 
+1
+Aplikasi + PEST +
+Selenium
+Kode test lengkap — Unit Test, Feature Test (PEST), dan UI Test (Selenium)
+2
+Laporan (.pdf)
+Mencakup latar belakang, teknik manual, implementasi tools, dan hasil
+pengujian
+3
+Video Presentasi
+Minimal 15 menit, diunggah ke YouTube, link disematkan di laporan
+C. Struktur Laporan
+
+Pengujian dan Implementasi Sistem  |  BBK2MAB2
+Telkom University Surabaya
+Short Brief Tugas Besar
+Halaman 2
+B
+a
+b
+Judul
+ Isi
+ 
+1
+Latar Belakang
+Deskripsi sistem, alasan perlu diuji, fitur utama yang menjadi target pengujian
+2
+Black Box Manual
+Equivalence Partitioning dan BVA — tabel test case manual
+3
+White Box Manual
+Basis Path Testing — flow graph, V(G) 3 formula, independent path, test case
+4
+Implementasi PEST
+Unit Test dari hasil V(G) dan Feature Test dari hasil EP + State Transition
+5
+Implementasi
+Selenium
+UI Testing berdasarkan State Transition — screenshot hasil disertakan
+6
+Hasil dan Analisis
+Rekap hasil semua test, analisis temuan, kesimpulan
+7
+Referensi
+Maksimal 5 referensi dari jurnal atau buku
+
+Pengujian dan Implementasi Sistem  |  BBK2MAB2
+Telkom University Surabaya
+Short Brief Tugas Besar
+Halaman 3
+D. Mapping Teknik Pengujian ke Tools
+Teknik manual HARUS dikerjakan di laporan terlebih dahulu sebelum diimplementasikan ke tools.
+Jenis Testing
+Teknik Manual (di laporan)
+ Implementasi Tools
+ 
+White Box
+Basis Path Testing — gambar flow graph,
+hitung V(G), tentukan independent path
+PEST Unit Test 1 path = 1 test()
+Black Box
+Equivalence Partitioning + BVA — buat
+tabel partisi dan nilai batas
+PEST Feature Test 1 partisi = 1 test()
+Black Box
+State Transition — gambar diagram state,
+identifikasi transisi
+PEST Feature Test + Selenium 1 transisi = 1
+skenario
+PERHATIAN: Black Box BUKAN hanya Selenium, dan White Box BUKAN hanya PEST. Teknik manual (EP,
+BVA, Basis Path, State Transition) HARUS dikerjakan secara manual di laporan terlebih dahulu. Laporan
+tanpa perhitungan manual tidak akan mendapat nilai penuh.
+E. Rubrik Penilaian
+Aplikasi + PEST +
+Selenium
+Laporan
+Keaktifan
+Video
+40%20%30%10%
+Komponen
+Bobot
+ Aspek yang Dinilai
+ 
+Aplikasi + PEST +
+Selenium
+40%
+Kelengkapan test, test passed, coverage fitur utama
+Keaktifan
+30%
+Kontribusi per anggota sesuai lembar pembagian tugas
+Laporan
+20%
+Kelengkapan bab, perhitungan manual, analisis hasil
+Video Presentasi
+10%
+Kejelasan penjelasan, durasi minimal 15 menit
+
+Pengujian dan Implementasi Sistem  |  BBK2MAB2
+Telkom University Surabaya
+Short Brief Tugas Besar
+Halaman 4
+F. Lembar Pembagian Tugas Kelompok
+Setiap kelompok wajib melampirkan lembar ini di bagian akhir laporan. Setiap anggota menuliskan bagian
+yang dikerjakan secara spesifik dan memberikan tanda tangan sebagai bentuk pertanggungjawaban.
+Contoh pengisian yang BENAR: 'Menghitung V(G) method store(), menulis PEST Unit Test 3 test case,
+menyusun Bab 3 laporan'. Isian yang terlalu umum seperti 'semua bagian' tidak akan diterima.
+Nama Kelompok
+Kelas
+Nama Sistem
+Link GitHub /
+Drive
+N
+o
+Nama Lengkap
+NIM
+Bagian yang Dikerjakan
+Tanda Tangan
+1
+2
+3
+4
+5
+Diketahui oleh:
+ Dosen Pengampu
+ Surabaya, ___________________
+ 
+ (____________________________)
+ (____________________________)
+ 
+Pengujian dan Implementasi Sistem  |  BBK2MAB2
+Telkom University Surabaya
+Short Brief Tugas Besar
+Halaman 5
+ NIP.
+ Ketua Kelompok
+ 
+ Lembar ini wajib dilampirkan di halaman terakhir laporan dalam kondisi sudah ditandatangani.
+ 
