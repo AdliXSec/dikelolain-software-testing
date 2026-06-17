@@ -1,7 +1,7 @@
 from base_test import BaseTest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD
+from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, PROFILE_NEW_NAME, PROFILE_DEFAULT_NAME
 import time
 
 class TestProfile(BaseTest):
@@ -21,7 +21,7 @@ class TestProfile(BaseTest):
         # Change name
         name_input = self.driver.find_element(By.ID, "name")
         name_input.clear()
-        name_input.send_keys("Admin Dikelolain Update")
+        name_input.send_keys(PROFILE_NEW_NAME)
         
         # Keep the email same to avoid breaking other tests
         email_input = self.driver.find_element(By.ID, "email")
@@ -39,7 +39,7 @@ class TestProfile(BaseTest):
         # Revert name back (optional but good practice)
         name_input = self.driver.find_element(By.ID, "name")
         name_input.clear()
-        name_input.send_keys("Admin Dikelolain")
+        name_input.send_keys(PROFILE_DEFAULT_NAME)
         self.driver.find_element(By.CSS_SELECTOR, ".btn-save").click()
         self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert-success")))
 

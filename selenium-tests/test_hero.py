@@ -2,7 +2,7 @@ from base_test import BaseTest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
-from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD
+from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, HERO_TITLE, HERO_DESC, HERO_BTN_TEXT, HERO_BTN_LINK
 import time
 
 class TestHero(BaseTest):
@@ -37,22 +37,22 @@ class TestHero(BaseTest):
         # Fill in 'Hero Title'
         hero_title = self.wait.until(EC.presence_of_element_located((By.NAME, "hero_title")))
         hero_title.clear()
-        hero_title.send_keys("Where creativity meets strategy")
+        hero_title.send_keys(HERO_TITLE)
         
         # Fill in 'Hero Description'
         hero_desc = self.driver.find_element(By.NAME, "hero_description")
         hero_desc.clear()
-        hero_desc.send_keys("We're a full-service design agency specializing in branding, web design, and creative strategies that elevate businesses.")
+        hero_desc.send_keys(HERO_DESC)
         
         # Fill in 'Button Text'
         btn_text = self.driver.find_element(By.NAME, "btn_text")
         btn_text.clear()
-        btn_text.send_keys("view our portfolio")
+        btn_text.send_keys(HERO_BTN_TEXT)
         
         # Fill in 'Button Link'
         btn_link = self.driver.find_element(By.NAME, "btn_link")
         btn_link.clear()
-        btn_link.send_keys("/portfolio")
+        btn_link.send_keys(HERO_BTN_LINK)
         
         # Action: Click Save
         save_btn = self.driver.find_element(By.CSS_SELECTOR, "#vcmsEditModal .btn-save-modal")
@@ -64,7 +64,7 @@ class TestHero(BaseTest):
         
         # Verify changes reflect in the DOM
         updated_hero = self.driver.find_element(By.CLASS_NAME, "hero-content")
-        self.assertIn("Where creativity meets strategy", updated_hero.text)
+        self.assertIn(HERO_TITLE, updated_hero.text)
         
         # Optional: wait a moment for the screenshot to capture the updated page
         time.sleep(1)

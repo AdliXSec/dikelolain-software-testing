@@ -1,7 +1,7 @@
 from base_test import BaseTest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD
+from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, LOOKER_EMBED_URL, LOOKER_IFRAME_HEIGHT
 import time
 
 class TestAnalytics(BaseTest):
@@ -30,13 +30,12 @@ class TestAnalytics(BaseTest):
         # Action: Fill the Looker Studio Embed URL
         url_input = self.driver.find_element(By.ID, "iframeUrl")
         url_input.clear()
-        embed_url = "https://lookerstudio.google.com/embed/reporting/c13bd4e0-3d10-48f4-ad69-27e600a65c1a/page/GzLhF"
-        url_input.send_keys(embed_url)
+        url_input.send_keys(LOOKER_EMBED_URL)
         
         # Action: Fill the Iframe Height (Optional, we'll set it to 1500 as per example)
         height_input = self.driver.find_element(By.ID, "iframeHeight")
         height_input.clear()
-        height_input.send_keys("1500")
+        height_input.send_keys(LOOKER_IFRAME_HEIGHT)
         
         # Action: Click 'Save Changes'
         save_btn = self.driver.find_element(By.ID, "saveIframeBtn")
@@ -49,7 +48,7 @@ class TestAnalytics(BaseTest):
         # State: Modal Edit Iframe -> Analytics Page
         # Verify the iframe src has been updated
         iframe = self.driver.find_element(By.ID, "looker-iframe")
-        self.assertEqual(iframe.get_attribute("src"), embed_url)
+        self.assertEqual(iframe.get_attribute("src"), LOOKER_EMBED_URL)
         
         # Wait a bit so the screenshot captures the final state
         time.sleep(1)

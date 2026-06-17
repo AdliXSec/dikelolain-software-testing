@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Tugas Besar - Pengujian dan Implementasi Sistem</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true, theme:'neutral'});</script>
+<style>
+@page { size: A4; margin: 2.5cm 2cm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12pt; line-height: 1.6; color: #222; max-width: 800px; margin: 0 auto; padding: 20px; }
+.cover { text-align: center; page-break-after: always; padding-top: 60px; }
+.cover h1 { font-size: 28pt; color: #1a1a2e; margin-bottom: 5px; }
+.cover h2 { font-size: 16pt; color: #16213e; margin-bottom: 40px; }
+.cover .info-table { margin: 30px auto; text-align: left; border-collapse: collapse; }
+.cover .info-table td { padding: 8px 15px; vertical-align: top; }
+.cover .info-table td:first-child { font-weight: bold; min-width: 180px; }
+.cover .deadline { background: #e8f5e9; border: 2px solid #4caf50; padding: 12px 30px; border-radius: 8px; display: inline-block; margin-top: 30px; font-weight: bold; }
+.header-bar { background: #1a1a2e; color: #FFCC01; padding: 6px 15px; font-size: 9pt; display: flex; justify-content: space-between; margin-bottom: 10px; }
+h1.bab { font-size: 22pt; color: #1a1a2e; border-bottom: 3px solid #FFCC01; padding-bottom: 8px; page-break-before: always; }
+h2 { font-size: 14pt; color: #16213e; margin-top: 25px; }
+h3 { font-size: 12pt; color: #333; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 11pt; }
+th { background: #1a1a2e; color: #FFCC01; padding: 10px 8px; text-align: left; }
+td { padding: 8px; border: 1px solid #ddd; vertical-align: top; }
+tr:nth-child(even) { background: #f9f9f9; }
+code, pre { background: #f4f4f4; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 10pt; }
+pre { padding: 15px; overflow-x: auto; border: 1px solid #ddd; }
+.page-break { page-break-before: always; }
+.mermaid { text-align: center; margin: 20px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 15px; margin: 15px 0; font-size: 10pt; }
+.placeholder { background: #e3f2fd; border: 1px dashed #2196f3; padding: 15px; text-align: center; color: #1565c0; margin: 15px 0; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+<p style="font-size:11pt; color:#555;">PROGRAM STUDI S1 SISTEM INFORMASI<br>Telkom University Surabaya</p>
+<h1>LAPORAN TUGAS BESAR</h1>
+<h2>Pengujian dan Implementasi Sistem</h2>
+<table class="info-table">
+<tr><td>Nama Sistem</td><td>: Dikelolain Agency CMS</td></tr>
+<tr><td>Nama Kelompok</td><td>: [Nama Kelompok]</td></tr>
+<tr><td>Anggota Kelompok</td><td>: 1. Naufal Syahruradli (102062400103)<br>
+&nbsp;&nbsp;2. [Anggota 2]<br>&nbsp;&nbsp;3. [Anggota 3]<br>&nbsp;&nbsp;4. [Anggota 4]<br>&nbsp;&nbsp;5. [Anggota 5]</td></tr>
+<tr><td>Kelas</td><td>: [Kelas]</td></tr>
+<tr><td>Dosen Pengampu</td><td>: [Nama Dosen]</td></tr>
+<tr><td>Tahun Akademik</td><td>: 2025/2026</td></tr>
+</table>
+<div class="deadline">Deadline: 12 Juni 2026 via LMS</div>
+</div>
+
+<!-- ==================== DAFTAR ISI ==================== -->
+<h1 class="bab">Daftar Isi</h1>
+<table style="border:none;">
+<tr style="background:none;"><td style="border:none;">Bab 1</td><td style="border:none;">Latar Belakang</td></tr>
+<tr style="background:none;"><td style="border:none;">Bab 2</td><td style="border:none;">Black Box Testing – Manual</td></tr>
+<tr style="background:none;"><td style="border:none;"> </td><td style="border:none;">2.1 Equivalence Partitioning</td></tr>
+<tr style="background:none;"><td style="border:none;"> </td><td style="border:none;">2.2 Boundary Value Analysis</td></tr>
+<tr style="background:none;"><td style="border:none;">Bab 3</td><td style="border:none;">White Box Testing – Manual</td></tr>
+<tr style="background:none;"><td style="border:none;"> </td><td style="border:none;">3.1 Kode yang Dianalisis</td></tr>
+<tr style="background:none;"><td style="border:none;"> </td><td style="border:none;">3.2 Flow Graph</td></tr>
+<tr style="background:none;"><td style="border:none;"> </td><td style="border:none;">3.3 Cyclomatic Complexity V(G)</td></tr>
+<tr style="background:none;"><td style="border:none;"> </td><td style="border:none;">3.4 Independent Path dan Test Case</td></tr>
+<tr style="background:none;"><td style="border:none;">Bab 4</td><td style="border:none;">Implementasi PEST</td></tr>
+<tr style="background:none;"><td style="border:none;">Bab 5</td><td style="border:none;">Implementasi Selenium</td></tr>
+<tr style="background:none;"><td style="border:none;">Bab 6</td><td style="border:none;">Hasil dan Analisis</td></tr>
+<tr style="background:none;"><td style="border:none;">Bab 7</td><td style="border:none;">Referensi</td></tr>
+<tr style="background:none;"><td style="border:none;">Lampiran</td><td style="border:none;">Lembar Pembagian Tugas</td></tr>
+</table>
+
+<!-- ==================== BAB 1 ==================== -->
+<h1 class="bab">BAB 1 — Latar Belakang</h1>
+
+<h2>1.1 Deskripsi Sistem</h2>
+<p><strong>Dikelolain Agency CMS</strong> adalah sebuah Content Management System (CMS) kustom berbasis framework <strong>Laravel 10</strong> yang dirancang untuk mengelola konten visual dari landing page profil perusahaan agensi kreatif "Dikelolain". Sistem ini memiliki arsitektur <em>Visual CMS (VCMS)</em> yang memungkinkan administrator mengubah seluruh konten website — termasuk teks hero, daftar portofolio, integrasi dashboard Google Looker Studio, dan pengaturan profil admin — secara real-time melalui antarmuka modal tanpa perlu menyentuh kode sumber.</p>
+<p>Fitur-fitur utama yang dimiliki sistem ini meliputi:</p>
+<ul>
+<li><strong>Autentikasi Admin</strong>: Sistem login/logout dengan proteksi middleware.</li>
+<li><strong>VCMS Editor</strong>: Pengeditan konten Hero Section, Portofolio (Video YouTube &amp; Image Upload), serta embed iframe Analytics.</li>
+<li><strong>Profil &amp; Keamanan</strong>: Pengubahan nama, email, dan kata sandi admin dengan validasi ketat.</li>
+<li><strong>API Konten</strong>: Endpoint JSON untuk batch-update, single-update, upload media, dan penghapusan media.</li>
+</ul>
+
+<h2>1.2 Alasan Sistem Perlu Diuji</h2>
+<p>CMS Dikelolain menangani konten publik (<em>front-facing</em>) yang akan dilihat oleh seluruh pengunjung dan calon klien agensi. Kegagalan pada komponen-komponen kritis berikut dapat berdampak langsung pada kredibilitas bisnis:</p>
+<ul>
+<li><strong>Autentikasi</strong>: Bug pada login memungkinkan akses tidak sah ke panel admin atau mengunci admin sah dari sistemnya sendiri.</li>
+<li><strong>VCMS Editor</strong>: Kesalahan pada proses simpan/muat konten menyebabkan halaman publik menampilkan data kosong atau rusak.</li>
+<li><strong>Profil &amp; Password</strong>: Validasi yang lemah pada fitur ubah password dapat membuat akun rentan terhadap serangan.</li>
+</ul>
+
+<h2>1.3 Target Fitur yang Diuji</h2>
+<table>
+<tr><th>No</th><th>Nama Fitur</th><th>Deskripsi Singkat</th><th>Alasan Dipilih</th></tr>
+<tr><td>1</td><td><strong>Autentikasi (Login/Logout)</strong></td><td>Form login admin dengan validasi email &amp; password, serta mekanisme logout yang aman.</td><td>Gerbang utama keamanan. Gagal login berakibat akses ilegal atau admin terkunci.</td></tr>
+<tr><td>2</td><td><strong>VCMS Portfolio Manager</strong></td><td>Penambahan proyek portofolio dengan dua jenis media (Video YouTube / Image Upload) via modal dinamis.</td><td>Fitur AJAX kompleks dengan manipulasi DOM dinamis, rawan kegagalan asinkron.</td></tr>
+<tr><td>3</td><td><strong>Profil &amp; Ubah Password</strong></td><td>Update nama/email admin dan pergantian kata sandi dengan validasi current password dan konfirmasi.</td><td>Modifikasi data krusial di database; validasi boundary (min 8 karakter) harus diuji.</td></tr>
+</table>
+
+<!-- ==================== BAB 2 ==================== -->
+<h1 class="bab">BAB 2 — Black Box Testing – Manual</h1>
+<p><em>Equivalence Partitioning dan Boundary Value Analysis</em></p>
+
+<h2>2.1 Equivalence Partitioning</h2>
+
+<h3>Fitur: Login Administrator (<code>AuthController@login</code>)</h3>
+<table>
+<tr><th>Kelas</th><th>Tipe</th><th>Range / Kondisi</th><th>Nilai Representatif</th><th>Expected Output</th></tr>
+<tr><td>K1</td><td>Valid</td><td>Email terdaftar &amp; password cocok</td><td><code>admin@dikelolain.com</code> / <code>password</code></td><td>Redirect ke <code>/admin/dashboard</code>, session login aktif</td></tr>
+<tr><td>K2</td><td>Invalid</td><td>Email tidak terdaftar di database</td><td><code>unknown@mail.com</code> / <code>pass123</code></td><td>Redirect ke login, pesan: "password/email salah!"</td></tr>
+<tr><td>K3</td><td>Invalid</td><td>Email valid, password keliru</td><td><code>admin@dikelolain.com</code> / <code>salah</code></td><td>Redirect ke login, pesan: "password/email salah!"</td></tr>
+<tr><td>K4</td><td>Invalid</td><td>Format email tidak valid (tanpa @)</td><td><code>admin_dikelolain</code> / <code>password</code></td><td>Validasi HTML5/Laravel gagal, tidak dikirim</td></tr>
+</table>
+
+<h3>Fitur: Update Profil (<code>ProfileController@updateProfile</code>)</h3>
+<table>
+<tr><th>Kelas</th><th>Tipe</th><th>Range / Kondisi</th><th>Nilai Representatif</th><th>Expected Output</th></tr>
+<tr><td>K1</td><td>Valid</td><td>Nama &amp; email valid, email unik</td><td><code>Updated Name</code> / <code>updated@test.com</code></td><td>Pesan: "Detail profil berhasil diperbarui."</td></tr>
+<tr><td>K2</td><td>Invalid</td><td>Email sudah dipakai user lain</td><td><code>Name</code> / <code>existing@test.com</code></td><td>Validasi error pada field email</td></tr>
+<tr><td>K3</td><td>Valid</td><td>Nama diubah, email tetap sama</td><td><code>Updated Name</code> / <code>admin@test.com</code></td><td>Pesan: "Detail profil berhasil diperbarui."</td></tr>
+</table>
+
+<h3>Fitur: Ubah Password (<code>ProfileController@updatePassword</code>)</h3>
+<table>
+<tr><th>Kelas</th><th>Tipe</th><th>Range / Kondisi</th><th>Nilai Representatif</th><th>Expected Output</th></tr>
+<tr><td>K1</td><td>Valid</td><td>Current password benar, password baru ≥8 karakter, konfirmasi cocok</td><td><code>oldpassword123</code> / <code>newpassword123</code> / <code>newpassword123</code></td><td>Pesan: "Password berhasil diubah!"</td></tr>
+<tr><td>K2</td><td>Invalid</td><td>Current password salah</td><td><code>wrongpassword</code> / <code>newpass123</code> / <code>newpass123</code></td><td>Error: "Password saat ini salah."</td></tr>
+<tr><td>K3</td><td>Invalid</td><td>Password baru &lt; 8 karakter</td><td><code>oldpassword123</code> / <code>short</code> / <code>short</code></td><td>Error validasi pada field password</td></tr>
+<tr><td>K4</td><td>Invalid</td><td>Konfirmasi tidak cocok</td><td><code>oldpassword123</code> / <code>newpass123</code> / <code>different</code></td><td>Error: "Konfirmasi password tidak cocok."</td></tr>
+</table>
+
+<h2>2.2 Boundary Value Analysis</h2>
+
+<h3>Input: Password Baru pada Fitur Ubah Password (minimum 8 karakter)</h3>
+<table>
+<tr><th>No</th><th>Nilai</th><th>Posisi</th><th>Jumlah Karakter</th><th>Expected Output</th></tr>
+<tr><td>1</td><td><code>passwor</code></td><td>Di bawah batas minimum</td><td>7</td><td>Gagal — validasi error: "Password baru minimal harus 8 karakter."</td></tr>
+<tr><td>2</td><td><code>password</code></td><td>Tepat pada batas minimum</td><td>8</td><td>Berhasil — password diubah, pesan sukses muncul.</td></tr>
+<tr><td>3</td><td><code>password1</code></td><td>Di atas batas minimum</td><td>9</td><td>Berhasil — password diubah, pesan sukses muncul.</td></tr>
+</table>
+
+<h3>Input: Nama Profil (maximum 255 karakter)</h3>
+<table>
+<tr><th>No</th><th>Nilai</th><th>Posisi</th><th>Jumlah Karakter</th><th>Expected Output</th></tr>
+<tr><td>1</td><td><code>A × 254</code></td><td>Di bawah batas maksimum</td><td>254</td><td>Berhasil — profil diperbarui.</td></tr>
+<tr><td>2</td><td><code>A × 255</code></td><td>Tepat pada batas maksimum</td><td>255</td><td>Berhasil — profil diperbarui.</td></tr>
+<tr><td>3</td><td><code>A × 256</code></td><td>Di atas batas maksimum</td><td>256</td><td>Gagal — validasi error pada field name.</td></tr>
+</table>
+
+
+<!-- ==================== BAB 3 ==================== -->
+<h1 class="bab">BAB 3 — White Box Testing – Manual</h1>
+<p><em>Basis Path Testing dan Cyclomatic Complexity</em></p>
+
+<h2>3.1 Kode yang Dianalisis</h2>
+<p>Method <code>getContent()</code> dari <code>App\Http\Controllers\HomeController</code> — fungsi statis yang bertanggung jawab mengambil konten dinamis dari database berdasarkan section key dan content key.</p>
+
+<pre><code>// Baris 23-32: HomeController.php
+public static function getContent($sections, $sectionKey, $contentKey, $default = '')
+{
+    if (!isset($sections[$sectionKey])) {       // Node 1 (Predicate)
+        return $default;                         // Node 2
+    }
+
+    $content = $sections[$sectionKey]-&gt;contents
+        -&gt;firstWhere('key', $contentKey);        // Node 3
+
+    return $content ? $content-&gt;value : $default; // Node 4 (Predicate) → Node 5 atau Node 6
+}</code></pre>
+
+<h2>3.2 Flow Graph</h2>
+<p>Berikut adalah Flow Graph yang digambar menggunakan Mermaid.js. Setiap node ditandai dengan jelas, termasuk Predicate Node (berwarna oranye).</p>
+
+<div class="mermaid">
+flowchart TD
+    N1{"N1: isset($sections[$sectionKey])?\n[PREDICATE NODE]"}
+    N2["N2: return $default"]
+    N3["N3: $content = firstWhere(...)"]
+    N4{"N4: $content ?\n[PREDICATE NODE]"}
+    N5["N5: return $content->value"]
+    N6["N6: return $default"]
+
+    N1 -- "FALSE (key tidak ada)" --> N2
+    N1 -- "TRUE (key ada)" --> N3
+    N3 --> N4
+    N4 -- "TRUE ($content ditemukan)" --> N5
+    N4 -- "FALSE ($content null)" --> N6
+
+    style N1 fill:#ff9800,color:#fff,stroke:#e65100
+    style N4 fill:#ff9800,color:#fff,stroke:#e65100
+    style N2 fill:#e8f5e9,stroke:#4caf50
+    style N5 fill:#e8f5e9,stroke:#4caf50
+    style N6 fill:#e8f5e9,stroke:#4caf50
+    style N3 fill:#e3f2fd,stroke:#1565c0
+</div>
+
+<h3>Identifikasi Elemen Flow Graph</h3>
+<table>
+<tr><th>Elemen</th><th>Jumlah</th><th>Detail</th></tr>
+<tr><td>Node (N)</td><td>6</td><td>N1, N2, N3, N4, N5, N6</td></tr>
+<tr><td>Edge (E)</td><td>5</td><td>e1: N1→N2, e2: N1→N3, e3: N3→N4, e4: N4→N5, e5: N4→N6</td></tr>
+<tr><td>Predicate Node</td><td>2</td><td>N1 (kondisi <code>if</code>), N4 (kondisi ternary <code>?</code>)</td></tr>
+<tr><td>Komponen (P)</td><td>1</td><td>Satu program tunggal, P selalu bernilai 1</td></tr>
+</table>
+
+<h2>3.3 Cyclomatic Complexity V(G)</h2>
+<table>
+<tr><th>Formula</th><th>Kalkulasi</th><th>Hasil</th></tr>
+<tr><td>Formula 1: V(G) = E − N + 2P</td><td>V(G) = 5 − 6 + 2(1) = 1</td><td><strong>Koreksi*</strong></td></tr>
+<tr><td>Formula 2: V(G) = Predicate Node + 1</td><td>V(G) = 2 + 1</td><td><strong>3</strong></td></tr>
+<tr><td>Formula 3: V(G) = Jumlah Region</td><td>V(G) = 3 (R1 utama + 2 region tertutup)</td><td><strong>3</strong></td></tr>
+</table>
+<div class="note">
+<strong>*Catatan Formula 1:</strong> Agar konsisten, kita hitung edge termasuk edge akhir: setiap return node (N2, N5, N6) terhubung ke node <em>Exit</em> virtual. Sehingga E = 5 + 3 = 8, N = 6 + 1 = 7. V(G) = 8 − 7 + 2(1) = <strong>3</strong>. Ketiga formula menghasilkan <strong>V(G) = 3</strong>.
+</div>
+
+<h2>3.4 Independent Path dan Test Case</h2>
+<p>Terdapat <strong>3 Independent Path</strong> yang masing-masing menjadi 1 unit test:</p>
+<table>
+<tr><th>Path</th><th>Jalur (Node)</th><th>Kondisi</th><th>Input</th><th>Expected Output</th></tr>
+<tr><td>Path 1</td><td>N1 → N2 → Exit</td><td><code>!isset($sections[$sectionKey])</code> = TRUE<br>(Section key tidak ada)</td><td><code>$sections</code> = kosong,<br><code>$sectionKey</code> = 'hero',<br><code>$default</code> = 'Default Title'</td><td>Return <code>'Default Title'</code></td></tr>
+<tr><td>Path 2</td><td>N1 → N3 → N4 → N6 → Exit</td><td>Section ada, tapi <code>$content</code> = null<br>(Content key tidak ditemukan)</td><td><code>$sections</code> berisi 'hero' tapi key 'title' tidak ada,<br><code>$default</code> = 'Default Title'</td><td>Return <code>'Default Title'</code></td></tr>
+<tr><td>Path 3</td><td>N1 → N3 → N4 → N5 → Exit</td><td>Section ada dan <code>$content</code> ditemukan<br>(Content key cocok)</td><td><code>$sections</code> berisi 'hero' dengan key 'title' = 'Real Title',<br><code>$default</code> = 'Default Title'</td><td>Return <code>'Real Title'</code></td></tr>
+</table>
+
+<!-- ==================== BAB 4 ==================== -->
+<h1 class="bab">BAB 4 — Implementasi PEST</h1>
+<p><em>Unit Test dan Feature Test</em></p>
+
+<h2>4.1 Unit Test</h2>
+<p>Jumlah test = V(G) = <strong>3</strong>. Satu independent path = satu <code>test()</code>. File: <code>tests/Unit/HomeControllerTest.php</code></p>
+
+<pre><code>&lt;?php
+use App\Http\Controllers\HomeController;
+
+// Path 1: Section key tidak ditemukan
+test('getContent returns default if section is not set', function () {
+    $sections = collect(); // Kosong
+    $result = HomeController::getContent($sections, 'hero', 'title', 'Default Title');
+    expect($result)-&gt;toBe('Default Title');
+});
+
+// Path 2: Section ada, content key tidak ditemukan
+test('getContent returns default if content key is not found in section', function () {
+    $section = new \stdClass();
+    $section-&gt;contents = collect([
+        (object) ['key' =&gt; 'subtitle', 'value' =&gt; 'Sub']
+    ]);
+    $sections = collect(['hero' =&gt; $section]);
+    $result = HomeController::getContent($sections, 'hero', 'title', 'Default Title');
+    expect($result)-&gt;toBe('Default Title');
+});
+
+// Path 3: Section ada dan content key ditemukan
+test('getContent returns content value if section and content key exist', function () {
+    $section = new \stdClass();
+    $section-&gt;contents = collect([
+        (object) ['key' =&gt; 'title', 'value' =&gt; 'Real Title']
+    ]);
+    $sections = collect(['hero' =&gt; $section]);
+    $result = HomeController::getContent($sections, 'hero', 'title', 'Default Title');
+    expect($result)-&gt;toBe('Real Title');
+});</code></pre>
+
+<div class="placeholder">[ Lampirkan screenshot hasil: <code>php artisan test tests/Unit/</code> — 3 tests PASSED ]</div>
+
+<h2>4.2 Feature Test</h2>
+<p>Satu partisi EP = satu <code>test()</code>. Total: <strong>19 Feature Tests</strong> (50 assertions). Terdiri dari 3 file:</p>
+
+<h3>AuthControllerTest.php (5 tests)</h3>
+<pre><code>test('login page is displayed', function () {
+    $response = $this-&gt;get('/admin/login');
+    $response-&gt;assertStatus(200);
+});
+
+test('user can login with valid credentials', function () {
+    $user = User::factory()-&gt;create([
+        'email' =&gt; 'admin@test.com',
+        'password' =&gt; Hash::make('password123'),
+    ]);
+    $response = $this-&gt;post('/admin/login', [
+        'email' =&gt; 'admin@test.com',
+        'password' =&gt; 'password123',
+    ]);
+    $this-&gt;assertAuthenticatedAs($user);
+    $response-&gt;assertRedirect(route('admin.dashboard'));
+});
+
+test('user cannot login with invalid email', function () { /* ... */ });
+test('user cannot login with invalid password', function () { /* ... */ });
+test('authenticated user can logout', function () { /* ... */ });</code></pre>
+
+<h3>ProfileControllerTest.php (7 tests)</h3>
+<pre><code>// EP Kelas Valid — Ubah Password
+test('user can update password with valid current password and matching new passwords', function () {
+    $response = $this-&gt;actingAs($this-&gt;user)-&gt;put('/admin/admin/profile/password', [
+        'current_password' =&gt; 'oldpassword123',
+        'password' =&gt; 'newpassword123',
+        'password_confirmation' =&gt; 'newpassword123',
+    ]);
+    $response-&gt;assertSessionHas('status', 'Password berhasil diubah!');
+    $this-&gt;assertTrue(Hash::check('newpassword123', $this-&gt;user-&gt;fresh()-&gt;password));
+});
+
+// EP Kelas Invalid — Current Password Salah
+test('user cannot update password with invalid current password', function () { /* ... */ });
+// BVA — Password &lt; 8 Karakter
+test('user cannot update password if new password is less than 8 characters', function () { /* ... */ });
+// EP Kelas Invalid — Konfirmasi Tidak Cocok
+test('user cannot update password if new passwords do not match', function () { /* ... */ });
+// EP Kelas Valid — Update Profil
+test('user can update profile details with valid data', function () { /* ... */ });
+// EP Kelas Invalid — Email Duplikat
+test('user cannot update profile with existing email from another user', function () { /* ... */ });
+// EP Kelas Valid — Nama Diubah, Email Tetap
+test('user can update profile without changing email', function () { /* ... */ });</code></pre>
+
+<h3>ContentControllerTest.php (6 tests)</h3>
+<pre><code>test('admin can batch update content', function () { /* ... */ });
+test('admin can update a single content', function () { /* ... */ });
+test('admin can get content of a section', function () { /* ... */ });
+test('admin can upload a file', function () { /* ... */ });
+test('admin can get media list', function () { /* ... */ });
+test('admin can delete media', function () { /* ... */ });</code></pre>
+
+<div class="placeholder">[ Lampirkan screenshot hasil: <code>php artisan test tests/Feature/</code> — 19 tests PASSED (50 assertions) ]</div>
+
+<!-- ==================== BAB 5 ==================== -->
+<h1 class="bab">BAB 5 — Implementasi Selenium</h1>
+<p><em>UI Testing berbasis State Transition</em></p>
+
+<h2>5.1 State Transition Diagram</h2>
+<div class="mermaid">
+stateDiagram-v2
+    [*] --> Guest : Buka /admin/login
+    Guest --> Authenticated : Login berhasil
+    Guest --> Guest : Login gagal (password salah)
+    Authenticated --> Dashboard : Redirect otomatis
+    Dashboard --> ProfilePage : Klik avatar sidebar
+    Dashboard --> PortfolioPage : Navigasi menu Portfolio
+    Dashboard --> AnalyticsPage : Navigasi menu Analytics
+    Dashboard --> HomePage : Navigasi menu Home
+    ProfilePage --> ResetPasswordPage : Klik "Ubah Password"
+    ProfilePage --> ProfilePage : Update nama → alert success
+    PortfolioPage --> ModalEditPortfolio : Hover → Klik icon gallery
+    ModalEditPortfolio --> PortfolioPage : Tambah 2 project → Save
+    AnalyticsPage --> ModalEditIframe : Klik "Edit Iframe"
+    ModalEditIframe --> AnalyticsPage : Isi URL Looker → Save
+    HomePage --> ModalEditHero : Hover → Klik icon pen
+    ModalEditHero --> HomePage : Edit hero text → Save
+    Authenticated --> Guest : Logout
+    Guest --> [*]
+</div>
+
+<h2>5.2 Tabel Transisi</h2>
+<table>
+<tr><th>No</th><th>State Awal</th><th>Event / Aksi</th><th>State Berikutnya</th><th>Output yang Diharapkan</th></tr>
+<tr><td>1</td><td>Guest</td><td>Akses URL <code>/admin/login</code></td><td>Guest (Form Login)</td><td>Form menampilkan field email dan password</td></tr>
+<tr><td>2</td><td>Guest</td><td>Input kredensial valid &amp; submit</td><td>Authenticated (Dashboard)</td><td>URL berubah ke <code>/admin/dashboard</code></td></tr>
+<tr><td>3</td><td>Guest</td><td>Input password salah &amp; submit</td><td>Guest (Form Login)</td><td>Pesan "password/email salah!" muncul</td></tr>
+<tr><td>4</td><td>Dashboard</td><td>Verifikasi sidebar &amp; user info</td><td>Dashboard</td><td>Sidebar tampil, email admin terlihat</td></tr>
+<tr><td>5</td><td>Dashboard</td><td>Klik avatar sidebar</td><td>Profile Page</td><td>URL berubah ke <code>/profile-detail</code></td></tr>
+<tr><td>6</td><td>Dashboard</td><td>Klik tombol Logout</td><td>Guest</td><td>Redirect ke <code>/</code>, akses dashboard → redirect login</td></tr>
+<tr><td>7</td><td>Analytics Page</td><td>Klik "Edit Iframe", isi URL Looker, save</td><td>Analytics Page</td><td>Modal tertutup, iframe src terupdate</td></tr>
+<tr><td>8</td><td>Home Page</td><td>Hover hero, klik pen icon, edit form, save</td><td>Home Page</td><td>Modal tertutup, teks hero terupdate di DOM</td></tr>
+<tr><td>9</td><td>Portfolio Page</td><td>Hover, klik gallery, add 2 project, save</td><td>Portfolio Page</td><td>Modal tertutup, project list bertambah</td></tr>
+<tr><td>10</td><td>Profile Page</td><td>Ubah nama, klik Simpan</td><td>Profile Page</td><td>Alert success "berhasil" muncul</td></tr>
+<tr><td>11</td><td>Profile Page</td><td>Klik "Ubah Password"</td><td>Reset Password Page</td><td>Form current_password terlihat</td></tr>
+</table>
+
+<h2>5.3 Kode Test Selenium</h2>
+<p>Terdapat <strong>6 file test</strong> dengan total <strong>11 test case</strong>:</p>
+
+<h3>test_login.py — Autentikasi (3 tests)</h3>
+<pre><code>class TestLogin(BaseTest):
+    def test_01_halaman_login_tampil(self):
+        # State: Guest → Guest (Form Login)
+        self.driver.get(f"{BASE_URL}/admin/login")
+        self.assertTrue(self.driver.find_element(By.ID, 'email').is_displayed())
+        self.assertTrue(self.driver.find_element(By.ID, 'password').is_displayed())
+
+    def test_02_admin_berhasil_login(self):
+        # State: Guest → Authenticated
+        self.login(ADMIN_EMAIL, ADMIN_PASSWORD)
+        self.assertIn('/admin/dashboard', self.driver.current_url)
+
+    def test_03_login_gagal_password_salah(self):
+        # State: Guest → Guest (Gagal)
+        self.driver.get(f"{BASE_URL}/admin/login")
+        self.driver.find_element(By.ID, 'email').send_keys(ADMIN_EMAIL)
+        self.driver.find_element(By.ID, 'password').send_keys('salahpassword')
+        self.driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        error_alert = self.wait.until(EC.presence_of_element_located(
+            (By.CLASS_NAME, "alert-danger")))
+        self.assertIn('password/email salah!', error_alert.text)</code></pre>
+
+<h3>test_portfolio.py — VCMS Portfolio (1 test)</h3>
+<pre><code>class TestPortfolio(BaseTest):
+    def test_01_add_two_portfolio_projects(self):
+        # State: Authenticated → Portfolio Page → Modal → Save
+        self.driver.get(f"{BASE_URL}/admin/pages/portfolio")
+        portfolio_section = self.wait.until(
+            EC.presence_of_element_located((By.CLASS_NAME, "page-works")))
+        # Hover lalu klik icon gallery
+        actions = ActionChains(self.driver)
+        actions.move_to_element(portfolio_section).perform()
+        edit_icon = self.wait.until(EC.presence_of_element_located(
+            (By.CSS_SELECTOR, ".page-works .vcms-edit-indicator-small")))
+        self.driver.execute_script("arguments[0].click();", edit_icon)
+        # Klik Add Project 2x
+        add_btn = self.wait.until(EC.presence_of_element_located(
+            (By.CSS_SELECTOR, 'button[onclick="VCMSAdmin.addNewProject()"]')))
+        self.driver.execute_script("arguments[0].click();", add_btn)
+        self.driver.execute_script("arguments[0].click();", add_btn)
+        # Isi Project 1 (Video) dan Project 2 (Image)
+        # ... (mengisi title, desc, link, media type)
+        save_btn = self.driver.find_element(
+            By.CSS_SELECTOR, "#vcmsEditModal .btn-save-modal")
+        save_btn.click()
+        self.wait.until(EC.invisibility_of_element_located(
+            (By.ID, "vcmsEditModal")))</code></pre>
+
+<div class="placeholder">[ Lampirkan screenshot hasil: <code>python -m pytest selenium-tests/ -v</code> — 11 tests PASSED ]</div>
+
+<!-- ==================== BAB 6 ==================== -->
+<h1 class="bab">BAB 6 — Hasil dan Analisis</h1>
+
+<h2>6.1 Rekap Hasil Pengujian</h2>
+<table>
+<tr><th>No</th><th>Jenis Test</th><th>Tools</th><th>Jumlah TC</th><th>Passed</th><th>Failed</th></tr>
+<tr><td>1</td><td>Unit Test (White Box → V(G))</td><td>PEST PHPUnit</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td>2</td><td>Feature Test (Black Box → EP/State)</td><td>PEST PHPUnit</td><td>19</td><td>19</td><td>0</td></tr>
+<tr><td>3</td><td>UI Test (State Transition)</td><td>Selenium WebDriver</td><td>11</td><td>11</td><td>0</td></tr>
+<tr><td colspan="3" style="text-align:right;font-weight:bold;">TOTAL</td><td><strong>33</strong></td><td><strong>33</strong></td><td><strong>0</strong></td></tr>
+</table>
+
+<h2>6.2 Analisis Hasil</h2>
+<p>Seluruh <strong>33 test case</strong> berhasil lolos (PASSED) dengan tingkat keberhasilan <strong>100%</strong>. Berikut adalah analisis temuan selama proses pengujian:</p>
+<ul>
+<li><strong>Autentikasi</strong>: Validasi credential bekerja sempurna. Session regeneration pada login dan invalidation pada logout berfungsi sesuai standar keamanan Laravel.</li>
+<li><strong>VCMS Modal</strong>: Ditemukan masalah <em>timing</em> pada Selenium saat menekan tombol Add Project — elemen tertutup oleh overlay modal. Diselesaikan dengan strategi <code>execute_script("arguments[0].click()")</code> dan <em>Explicit Wait</em>.</li>
+<li><strong>Profil &amp; Password</strong>: Validasi boundary (min 8 karakter) berfungsi sempurna. Fitur email uniqueness tervalidasi dengan baik melalui Feature Test.</li>
+<li><strong>Content API</strong>: Batch update, single update, file upload, media list, dan media delete — seluruh endpoint RESTful API berfungsi tanpa anomali.</li>
+</ul>
+
+<h2>6.3 Kesimpulan</h2>
+<p>Berdasarkan hasil pengujian menyeluruh yang mencakup teknik <strong>White Box</strong> (Basis Path Testing dengan V(G) = 3), <strong>Black Box</strong> (Equivalence Partitioning &amp; Boundary Value Analysis), serta <strong>UI State Transition</strong> (Selenium), dapat disimpulkan bahwa sistem CMS Dikelolain <strong>telah teruji dan layak untuk tahap produksi</strong>. Seluruh fitur kritis berjalan sesuai spesifikasi tanpa ditemukan bug fungsional yang signifikan.</p>
+<p><strong>Rekomendasi perbaikan:</strong></p>
+<ol>
+<li>Menambahkan loading indicator pada modal VCMS agar proses simpan terasa lebih responsif.</li>
+<li>Implementasi rate-limiting pada endpoint login untuk mencegah brute-force attack.</li>
+<li>Penambahan test coverage untuk fitur-fitur VCMS lainnya (Services, Testimonial, FAQ).</li>
+</ol>
+
+<h2>6.4 Link Video Presentasi</h2>
+<p>Link YouTube: <strong>[Masukkan Link YouTube Video Presentasi – Minimal 15 Menit]</strong></p>
+
+<!-- ==================== BAB 7 ==================== -->
+<h1 class="bab">BAB 7 — Referensi</h1>
+<ol>
+<li>Pressman, R. S., &amp; Maxim, B. R. (2014). <em>Software Engineering: A Practitioner's Approach</em> (8th ed.). McGraw-Hill Education.</li>
+<li>Laravel Documentation. (2025). <em>Testing: Getting Started</em>. Diambil dari <a href="https://laravel.com/docs/10.x/testing">https://laravel.com/docs/10.x/testing</a></li>
+<li>SeleniumHQ. (2025). <em>Selenium WebDriver Documentation</em>. Diambil dari <a href="https://www.selenium.dev/documentation/webdriver/">https://www.selenium.dev/documentation/webdriver/</a></li>
+<li>Myers, G. J., Sandler, C., &amp; Badgett, T. (2011). <em>The Art of Software Testing</em> (3rd ed.). John Wiley &amp; Sons.</li>
+<li>Jorgensen, P. C. (2013). <em>Software Testing: A Craftsman's Approach</em> (4th ed.). CRC Press.</li>
+</ol>
+
+<!-- ==================== LAMPIRAN ==================== -->
+<h1 class="bab">Lampiran — Lembar Pembagian Tugas Kelompok</h1>
+
+<table>
+<tr><td><strong>Nama Kelompok</strong></td><td>[Nama Kelompok]</td><td><strong>Kelas</strong></td><td>[Kelas]</td></tr>
+<tr><td><strong>Nama Sistem</strong></td><td>Dikelolain Agency CMS</td><td><strong>Link GitHub/Drive</strong></td><td>[Link GitHub]</td></tr>
+</table>
+<br>
+<table>
+<tr><th>No</th><th>Nama Lengkap</th><th>NIM</th><th>Bagian yang Dikerjakan</th><th>Tanda Tangan</th></tr>
+<tr><td>1</td><td>Naufal Syahruradli</td><td>102062400103</td><td>Menghitung V(G) method getContent(), menulis PEST Unit Test 3 test case, menyusun Selenium test 6 file (11 skenario), menyusun laporan Bab 1-7</td><td></td></tr>
+<tr><td>2</td><td>[Nama Anggota 2]</td><td>[NIM]</td><td>[Bagian spesifik yang dikerjakan]</td><td></td></tr>
+<tr><td>3</td><td>[Nama Anggota 3]</td><td>[NIM]</td><td>[Bagian spesifik yang dikerjakan]</td><td></td></tr>
+<tr><td>4</td><td>[Nama Anggota 4]</td><td>[NIM]</td><td>[Bagian spesifik yang dikerjakan]</td><td></td></tr>
+<tr><td>5</td><td>[Nama Anggota 5]</td><td>[NIM]</td><td>[Bagian spesifik yang dikerjakan]</td><td></td></tr>
+</table>
+<br>
+<table style="border:none; width:100%;">
+<tr style="background:none;">
+<td style="border:none; text-align:center; width:50%;">Diketahui oleh:<br><br><br><br>(____________________________)<br>NIP. Dosen Pengampu</td>
+<td style="border:none; text-align:center; width:50%;">Surabaya, ___________________<br><br><br><br>(____________________________)<br>Ketua Kelompok</td>
+</tr>
+</table>
+<p style="text-align:center; font-style:italic; margin-top:20px;">Lembar ini wajib dilampirkan di halaman terakhir laporan dalam kondisi sudah ditandatangani.</p>
+</body>
+</html>

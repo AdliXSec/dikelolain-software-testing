@@ -3,7 +3,11 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.ui import Select
-from config import BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD
+from config import (
+    BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD,
+    PORTFOLIO_VIDEO_URL, PORTFOLIO_VIDEO_TITLE, PORTFOLIO_VIDEO_DESC, PORTFOLIO_VIDEO_LINK,
+    PORTFOLIO_IMAGE_PATH, PORTFOLIO_IMAGE_TITLE, PORTFOLIO_IMAGE_DESC, PORTFOLIO_IMAGE_LINK
+)
 import time
 import os
 
@@ -53,40 +57,39 @@ class TestPortfolio(BaseTest):
         
         video_url_input = project1.find_element(By.CSS_SELECTOR, "input[name$='_video_url']")
         video_url_input.clear()
-        video_url_input.send_keys("wwww")
+        video_url_input.send_keys(PORTFOLIO_VIDEO_URL)
         
         title_input1 = project1.find_element(By.CSS_SELECTOR, "input[name$='_title']")
         title_input1.clear()
-        title_input1.send_keys("wwww")
+        title_input1.send_keys(PORTFOLIO_VIDEO_TITLE)
         
         desc_input1 = project1.find_element(By.CSS_SELECTOR, "input[name$='_desc']")
         desc_input1.clear()
-        desc_input1.send_keys("wwww")
+        desc_input1.send_keys(PORTFOLIO_VIDEO_DESC)
         
         link_input1 = project1.find_element(By.CSS_SELECTOR, "input[name$='_link']")
         link_input1.clear()
-        link_input1.send_keys("javascript:void(0)")
+        link_input1.send_keys(PORTFOLIO_VIDEO_LINK)
 
         # Fill data for the second new project (Image)
         project2 = new_projects[1]
         Select(project2.find_element(By.CSS_SELECTOR, "select[name$='_media_type']")).select_by_value("image")
         
-        # Upload an image file using an absolute path to an existing dummy image
+        # Upload an image file using the robust absolute path from config
         image_input = project2.find_element(By.CSS_SELECTOR, "input[type='file'][name$='_image']")
-        dummy_image_path = os.path.abspath("public/images/work-image-1.jpg")
-        image_input.send_keys(dummy_image_path)
+        image_input.send_keys(PORTFOLIO_IMAGE_PATH)
         
         title_input2 = project2.find_element(By.CSS_SELECTOR, "input[name$='_title']")
         title_input2.clear()
-        title_input2.send_keys("Project Image Test")
+        title_input2.send_keys(PORTFOLIO_IMAGE_TITLE)
         
         desc_input2 = project2.find_element(By.CSS_SELECTOR, "input[name$='_desc']")
         desc_input2.clear()
-        desc_input2.send_keys("Testing image upload")
+        desc_input2.send_keys(PORTFOLIO_IMAGE_DESC)
         
         link_input2 = project2.find_element(By.CSS_SELECTOR, "input[name$='_link']")
         link_input2.clear()
-        link_input2.send_keys("javascript:void(0)")
+        link_input2.send_keys(PORTFOLIO_IMAGE_LINK)
             
         # Action: Click Save
         save_btn = self.driver.find_element(By.CSS_SELECTOR, "#vcmsEditModal .btn-save-modal")
