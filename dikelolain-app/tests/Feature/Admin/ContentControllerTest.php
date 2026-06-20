@@ -14,9 +14,7 @@ beforeEach(function () {
     Storage::fake('public');
 });
 
-// ==========================================
 // 1. BATCH UPDATE & GET CONTENT (Existing)
-// ==========================================
 
 test('admin can batch update content', function () {
     $payload = [
@@ -38,9 +36,7 @@ test('admin can get content of a section', function () {
     $response->assertStatus(200);
 });
 
-// ==========================================
 // 2. UPDATE CONTENT (V(G) = 5)
-// ==========================================
 
 test('updateContent path 1: validation fails if required fields are missing', function () {
     $response = $this->actingAs($this->admin)->postJson('/admin/api/content/update', []);
@@ -100,9 +96,7 @@ test('updateContent path 5: returns 500 when exception occurs', function () {
     $response->assertStatus(500)->assertJson(['success' => false]);
 });
 
-// ==========================================
 // 3. UPLOAD FILE (V(G) = 9)
-// ==========================================
 
 test('uploadFile path 1: validation fails if file is missing', function () {
     $response = $this->actingAs($this->admin)->postJson('/admin/api/content/upload', []);
@@ -192,9 +186,7 @@ test('uploadFile path 9: links new media and deletes old media', function () {
     expect($content->media_id)->not->toBeNull();
 });
 
-// ==========================================
 // 4. GET MEDIA LIST (V(G) = 5)
-// ==========================================
 
 if (!function_exists('seedMediaDataForList')) {
     function seedMediaDataForList() {
@@ -234,9 +226,7 @@ test('getMediaList path 5: applies custom pagination limit', function () {
     $response->assertStatus(200)->assertJsonPath('data.per_page', 2)->assertJsonCount(2, 'data.data');
 });
 
-// ==========================================
 // 5. DELETE MEDIA (V(G) = 3)
-// ==========================================
 
 test('deleteMedia path 1: returns 500 when exception occurs', function () {
     $response = $this->actingAs($this->admin)->deleteJson('/admin/api/content/media/999999');
