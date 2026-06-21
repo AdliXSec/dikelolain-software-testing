@@ -32,3 +32,20 @@ class TestLogin(BaseTest):
         # Menampilkan pesan error
         error_alert = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert-danger")))
         self.assertIn('password/email salah!', error_alert.text)
+        
+    def test_04_admin_berhasil_logout(self):
+        # State: Guest -> Authenticated -> Guest
+        # Action: Login lalu tekan tombol logout
+        self.login(ADMIN_EMAIL, ADMIN_PASSWORD)
+        self.assertIn('/admin/dashboard', self.driver.current_url)
+        
+        # Submit the logout form directly to bypass UI issues
+        logout_form = self.wait.until(EC.presence_of_element_located((By.ID, "logout-form")))
+        self.driver.execute_script("arguments[0].submit();", logout_form)
+        
+        # Verifikasi kembali ke halaman login
+        self.wait.until(EC.url_contains('/admin/login'))
+        self.assertIn('/admin/login', self.driver.current_url)
+        
+        # Verifikasi input login muncul kembali (State Guest)
+        self.assertTrue(self.driver.find_element(By.ID, 'email').is_displayed())

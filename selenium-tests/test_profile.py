@@ -43,9 +43,9 @@ class TestProfile(BaseTest):
         self.driver.find_element(By.CSS_SELECTOR, ".btn-save").click()
         self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert-success")))
 
-    def test_02_navigate_to_reset_password(self):
+    def test_02_update_password(self):
         # State: Authenticated -> Profile Page
-        # Action: Click "Ubah Password"
+        # Action: Click "Ubah Password", ubah password, lalu kembalikan ke semula
         self.driver.get(f"{BASE_URL}/admin/profile-detail")
         
         reset_btn = self.wait.until(EC.element_to_be_clickable((By.ID, "resetPasswordButton")))
@@ -57,5 +57,27 @@ class TestProfile(BaseTest):
         
         # Verify the form is present
         self.assertTrue(self.driver.find_element(By.ID, "current_password").is_displayed())
+        
+        # Ganti ke password sementara
+        self.driver.find_element(By.ID, "current_password").send_keys(ADMIN_PASSWORD)
+        self.driver.find_element(By.ID, "password").send_keys("passwordSementara123")
+        self.driver.find_element(By.ID, "password_confirmation").send_keys("passwordSementara123")
+        self.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']").click()
+        
+        # Tunggu notifikasi sukses (misalnya di flash alert)
+        success_alert = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert-success")))
+        self.assertIn("berhasil", success_alert.text.lower())
+        
+        # Kembalikan password ke aslinya agar test lain tidak gagal di masa depan
+        self.driver.get(f"{BASE_URL}/admin/reset-password")
+        self.wait.until(EC.presence_of_element_located((By.ID, "current_password")))
+        
+        self.driver.find_element(By.ID, "current_password").send_keys("passwordSementara123")
+        self.driver.find_element(By.ID, "password").send_keys(ADMIN_PASSWORD)
+        self.driver.find_element(By.ID, "password_confirmation").send_keys(ADMIN_PASSWORD)
+        self.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']").click()
+        
+        # Verifikasi proses pengembalian berhasil
+        self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert-success")))
         
         time.sleep(1) # wait for screenshot

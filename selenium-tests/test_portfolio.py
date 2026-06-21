@@ -100,3 +100,42 @@ class TestPortfolio(BaseTest):
         
         # Wait a moment to ensure screenshot captures the page after save
         time.sleep(1)
+
+    def test_02_delete_portfolio_projects(self):
+        # State: Authenticated -> Portfolio Page
+        # Action: Hapus 2 project terakhir yang baru saja ditambahkan untuk menguji delete media
+        self.driver.get(f"{BASE_URL}/admin/pages/portfolio")
+        
+        portfolio_section = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "page-works")))
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", portfolio_section)
+        time.sleep(1)
+        
+        # Click edit icon
+        edit_icon = self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".page-works .vcms-edit-indicator-small")))
+        self.driver.execute_script("arguments[0].click();", edit_icon)
+        
+        # Wait for modal
+        self.wait.until(EC.visibility_of_element_located((By.ID, "vcmsEditModal")))
+        time.sleep(1)
+        
+        # Hapus 2 project terakhir
+        for _ in range(2):
+            delete_btns = self.driver.find_elements(By.CSS_SELECTOR, ".vcms-delete-project-btn")
+            if not delete_btns:
+                break
+                
+            # Click tombol delete pada project terakhir
+            self.driver.execute_script("arguments[0].click();", delete_btns[-1])
+            
+            # Handle native JS confirm() alert
+            self.wait.until(EC.alert_is_present())
+            self.driver.switch_to.alert.accept()
+            time.sleep(1) # Tunggu animasi slideUp selesai
+            
+        # Simpan perubahan
+        save_btn = self.driver.find_element(By.CSS_SELECTOR, "#vcmsEditModal .btn-save-modal")
+        save_btn.click()
+        
+        # Tunggu modal tertutup dan proses selesai
+        self.wait.until(EC.invisibility_of_element_located((By.ID, "vcmsEditModal")))
+        time.sleep(1)
