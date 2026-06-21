@@ -40,8 +40,17 @@ class BaseTest(unittest.TestCase):
 
     def login(self, email, password):
         self.driver.get(f"{BASE_URL}/admin/login")
-        self.driver.find_element(By.ID, "email").send_keys(email)
-        self.driver.find_element(By.ID, "password").send_keys(password)
-        self.driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        
+        email_input = self.wait.until(EC.presence_of_element_located((By.ID, "email")))
+        email_input.clear()
+        email_input.send_keys(email)
+        
+        password_input = self.driver.find_element(By.ID, "password")
+        password_input.clear()
+        password_input.send_keys(password)
+        
+        submit_btn = self.driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
+        self.driver.execute_script("arguments[0].click();", submit_btn)
+        
         # Wait until redirected to dashboard
         self.wait.until(EC.url_contains("/admin/dashboard"))

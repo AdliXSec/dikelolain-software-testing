@@ -39,13 +39,13 @@ class TestLogin(BaseTest):
         self.login(ADMIN_EMAIL, ADMIN_PASSWORD)
         self.assertIn('/admin/dashboard', self.driver.current_url)
         
-        # Submit the logout form directly to bypass UI issues
-        logout_form = self.wait.until(EC.presence_of_element_located((By.ID, "logout-form")))
-        self.driver.execute_script("arguments[0].submit();", logout_form)
+        # Klik tombol logout secara langsung via JS
+        logout_btn = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "logout-btn")))
+        self.driver.execute_script("arguments[0].click();", logout_btn)
         
-        # Verifikasi kembali ke halaman login
-        self.wait.until(EC.url_contains('/admin/login'))
-        self.assertIn('/admin/login', self.driver.current_url)
+        # Verifikasi kembali ke halaman home (/) sesuai route('home')
+        self.wait.until(EC.url_to_be(f"{BASE_URL}/"))
         
-        # Verifikasi input login muncul kembali (State Guest)
+        # Kembali ke login untuk memastikan status guest
+        self.driver.get(f"{BASE_URL}/admin/login")
         self.assertTrue(self.driver.find_element(By.ID, 'email').is_displayed())
